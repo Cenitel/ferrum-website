@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a3728">
+<title>Калькулятор стоимости лестницы — FERRUM</title>
+<meta name="description" content="Ориентировочный расчёт стоимости лестницы и ограждения за погонный метр. Металл, ДПК, дерево, монтаж под ключ.">
+<link rel="preconnect" href="https://fer-ograda-1.vercel.app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="shell header-layout">
+      <a href="index.html" class="brand" aria-label="FERRUM">
+        <img src="https://fer-ograda-1.vercel.app/web/ferrum.svg" alt="FERRUM">
+        <span>FERRUM</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" id="menuToggle">Меню</button>
+      <nav id="main-nav" class="main-nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="calculator.html" class="active">Калькулятор</a>
+        <a href="compare.html">Варианты ограждений</a>
+        <a href="works.html">Работы</a>
+        <a href="nodes.html">Узлы крепления</a>
+        <a href="order.html">Оформить заказ</a>
+        <a href="specs.html">Материалы и вопросы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <a class="header-cta" href="order.html">Оставить заявку<span class="arrow">→</span></a>
+    </div>
+  </header>
+
+  <!-- Calculator -->
+  <section class="calc">
+    <div class="shell">
+      <div class="section-head" data-reveal="head" class="s-1">
+        <h2>Ориентировочный расчёт <span class="accent">стоимости</span></h2>
+        <a class="text-link" href="order.html">Точный расчёт после замера<span class="arrow">→</span></a>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-form" data-reveal="form" class="s-2">
+          <h3>Расчёт за погонный метр</h3>
+          <p class="sub">Цена зависит от высоты, материала и необходимости монтажа. Итоговая стоимость уточняется после выезда замерщика.</p>
+          <div class="calc-row">
+            <div class="calc-field">
+              <label>Длина, пог. м</label>
+              <input type="number" id="calcLen" value="5" min="1" step="1">
+            </div>
+            <div class="calc-field">
+              <label>Высота ограждения</label>
+              <select id="calcHeight">
+                <option value="0.9">90 см (стандарт)</option>
+                <option value="1.1">110 см</option>
+                <option value="1.2">120 см</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-field">
+            <label>Материал и покрытие</label>
+            <select id="calcMat">
+              <option value="metal">Металл, порошковая краска — от 4 500 ₽/п.м.</option>
+              <option value="metal-galv">Металл, оцинковка + краска — от 5 500 ₽/п.м.</option>
+              <option value="inox">Нержавеющая сталь — от 9 000 ₽/п.м.</option>
+              <option value="dpk">ДПК (настил/ограждение) — от 6 000 ₽/п.м.</option>
+              <option value="wood">Дерево (массив) — от 8 000 ₽/п.м.</option>
+            </select>
+          </div>
+          <label class="calc-toggle">
+            <input type="checkbox" id="calcInstall"> Включить монтаж под ключ (+ от 1 500 ₽/п.м.)
+          </label>
+          <button class="button full" id="calcBtn">Рассчитать стоимость<span class="arrow">→</span></button>
+          <div class="calc-result">
+            <span class="label">Ориентировочная стоимость</span>
+            <div class="price" id="calcPrice">22 500 ₽</div>
+            <div class="note" id="calcNote">за 5 пог. м · монтаж не включён</div>
+          </div>
+        </div>
+
+        <div class="calc-info" data-reveal="info" class="s-2">
+          <h4>Что влияет на цену</h4>
+          <ul>
+            <li><b>Длина и высота</b> — чем больше периметр и высота, тем больше материалов и крепёжа.</li>
+            <li><b>Тип заполнения</b> — ригели, сетка, евроштакетник или сплошные панели стоят по-разному.</li>
+            <li><b>Покрытие</b> — порошковая краска, оцинковка или нержавеющая сталь.</li>
+            <li><b>Монтаж</b> — выезд, крепление к основанию и стыковка секций включаются отдельно.</li>
+            <li><b>Сложность проёма</b> — повороты, марши, нестандартные углы увеличивают стоимость изготовления.</li>
+          </ul>
+          <p style="font-size:13px; color:#6b6458; margin-top:18px;">*Цены ориентировочные, действительны на день запроса. Точная стоимость рассчитывается после замера объекта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-main">
+        <h2>Нужен точный расчёт?</h2>
+        <div class="footer-action">
+          <a class="button" href="order.html">Оставить заявку на замер<span class="arrow">→</span></a>
+          <a class="button outline" href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp<span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="footer-end">
+        <a href="index.html" class="footer-brand" aria-label="FERRUM">
+          <img src="https://fer-ograda-1.vercel.app/web/ferrum.svg" alt="FERRUM">
+          <span>FERRUM</span>
+        </a>
+        <a href="#" class="back-top">Наверх<span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <div style="padding:24px 0; text-align:center; color: #8a7a68; font-size: 13px; border-top: 1px solid rgba(220,212,196,0.15);">
+      FERRUM — мастерская лестниц и ограждений. Фото работ с fer-ograda-1.vercel.app
+    </div>
+  </footer>
+
+  <script>
+    /* Mobile menu */
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('main-nav');
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll('.main-nav a').forEach(a => {
+      a.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+
+    /* Header shadow on scroll */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.style.boxShadow = window.scrollY > 20 ? '0 12px 28px -10px rgba(0,0,0,0.08)' : 'none';
+    });
+
+    /* Calculator */
+    const prices = {
+      metal: 4500,
+      'metal-galv': 5500,
+      inox: 9000,
+      dpk: 6000,
+      wood: 8000
+    };
+    const heightMult = { '0.9': 1, '1.1': 1.12, '1.2': 1.25 };
+    const installAdd = 1500;
+
+    const calcLen = document.getElementById('calcLen');
+    const calcHeight = document.getElementById('calcHeight');
+    const calcMat = document.getElementById('calcMat');
+    const calcInstall = document.getElementById('calcInstall');
+    const calcBtn = document.getElementById('calcBtn');
+    const calcPrice = document.getElementById('calcPrice');
+    const calcNote = document.getElementById('calcNote');
+
+    function calc() {
+      const len = parseFloat(calcLen.value) || 1;
+      const h = heightMult[calcHeight.value] || 1;
+      const base = prices[calcMat.value] || 4500;
+      const install = calcInstall.checked ? installAdd : 0;
+      const perMeter = Math.round(base * h + install);
+      const total = perMeter * len;
+      calcPrice.textContent = total.toLocaleString('ru-RU') + ' ₽';
+      calcNote.textContent = `за ${len} пог. м · ${calcInstall.checked ? 'с монтажом' : 'без монтажа'} · ориентировочно`;
+    }
+    [calcLen, calcHeight, calcMat, calcInstall].forEach(el => el.addEventListener('input', calc));
+    calcBtn.addEventListener('click', calc);
+    calc();
+
+    /* Scroll reveal */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    /* Back to top */
+    document.querySelector('.back-top')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

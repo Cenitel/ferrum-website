@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a3728">
+<title>Лестницы и ограждения под ключ — FERRUM</title>
+<meta name="description" content="FERRUM — мастерская лестниц и ограждений в Казани. Металл, ДПК, столярные изделия. Калькулятор стоимости, примеры работ, замер и монтаж под ключ.">
+<link rel="preconnect" href="https://fer-ograda-1.vercel.app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="shell header-layout">
+      <a href="index.html" class="brand" aria-label="FERRUM">
+        <img src="https://fer-ograda-1.vercel.app/web/ferrum.svg" alt="FERRUM">
+        <span>FERRUM</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" id="menuToggle">Меню</button>
+      <nav id="main-nav" class="main-nav" aria-label="Основное меню">
+        <a href="index.html" class="active">Главная</a>
+        <a href="calculator.html">Калькулятор</a>
+        <a href="compare.html">Варианты ограждений</a>
+        <a href="works.html">Работы</a>
+        <a href="nodes.html">Узлы крепления</a>
+        <a href="order.html">Оформить заказ</a>
+        <a href="specs.html">Материалы и вопросы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <a class="header-cta" href="order.html">Оставить заявку<span class="arrow">→</span></a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <span data-reveal="badge" class="s-1 hero-badge">Мастерская лестниц и ограждений</span>
+        <h1 data-reveal="title" class="s-2"><span>Лестницы под ключ</span><span>в Казани</span></h1>
+        <p data-reveal="lede" class="s-3">FERRUM изготавливает и монтирует лестницы и ограждения из металла, ДПК и массива дерева по вашим размерам. Работаем в розницу и под индивидуальный заказ.</p>
+        <div class="hero-actions">
+          <a class="button" href="calculator.html">Рассчитать стоимость<span class="arrow">→</span></a>
+          <a class="button outline" href="order.html">Оставить заявку<span class="arrow">→</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure" data-reveal="photo" class="s-4">
+        <img src="https://fer-ograda-1.vercel.app/web/hero-porch-cutout.webp" alt="Лестница с ограждением у кирпичного дома" class="parallax" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Quick sections (links to separate pages) -->
+  <section class="section-sm">
+    <div class="shell">
+      <div class="section-head" data-reveal="head" class="s-1">
+        <h2>Возможности FERRUM</h2>
+      </div>
+      <div class="compare-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        <div class="comp-card" data-reveal="card" class="s-1">
+          <div class="comp-img">
+            <img src="https://fer-ograda-1.vercel.app/web/work-rigel-oak.webp" alt="Калькулятор стоимости" loading="lazy">
+          </div>
+          <h3>Калькулятор стоимости</h3>
+          <p>Подсчитайте ориентировочную цену за погонный метр с учётом высоты, материала и монтажа.</p>
+          <a class="button secondary" href="calculator.html">Открыть калькулятор<span class="arrow">→</span></a>
+        </div>
+        <div class="comp-card" data-reveal="card" class="s-2">
+          <div class="comp-img">
+            <img src="https://fer-ograda-1.vercel.app/web/work-glass.webp" alt="Варианты ограждений" loading="lazy">
+          </div>
+          <h3>Варианты ограждений</h3>
+          <p>Секции, евроштакетник, стекло, сетка — сравнение типов, цен и фото узлов.</p>
+          <a class="button secondary" href="compare.html">Смотреть варианты<span class="arrow">→</span></a>
+        </div>
+        <div class="comp-card" data-reveal="card" class="s-3">
+          <div class="comp-img">
+            <img src="https://fer-ograda-1.vercel.app/web/work-dpk-terrace.webp" alt="Примеры работ" loading="lazy">
+          </div>
+          <h3>Реальные работы</h3>
+          <p>Фото до и после, крупные планы узлов крепления и готовые лестницы.</p>
+          <a class="button secondary" href="works.html">Перейти в галерею<span class="arrow">→</span></a>
+        </div>
+        <div class="comp-card" data-reveal="card" class="s-4">
+          <div class="comp-img">
+            <img src="https://fer-ograda-1.vercel.app/web/work-rigel-open.webp" alt="Оформление заказа" loading="lazy">
+          </div>
+          <h3>Оформить заказ</h3>
+          <p>Заявка на замер, сроки изготовления, гарантия и условия доставки.</p>
+          <a class="button secondary" href="order.html">Перейти к заказу<span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-main">
+        <h2>Обсудим вашу лестницу</h2>
+        <div class="footer-action">
+          <a class="button" href="order.html">Рассчитать стоимость<span class="arrow">→</span></a>
+          <a class="button outline" href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp<span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="footer-end">
+        <a href="index.html" class="footer-brand" aria-label="FERRUM">
+          <img src="https://fer-ograda-1.vercel.app/web/ferrum.svg" alt="FERRUM">
+          <span>FERRUM</span>
+        </a>
+        <a href="#" class="back-top">Наверх<span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <div style="padding:24px 0; text-align:center; color: #8a7a68; font-size: 13px; border-top: 1px solid rgba(220,212,196,0.15);">
+      FERRUM — мастерская лестниц и ограждений. Фото работ с fer-ograda-1.vercel.app
+    </div>
+  </footer>
+
+  <script>
+    /* Mobile menu */
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('main-nav');
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll('.main-nav a').forEach(a => {
+      a.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+
+    /* Header shadow on scroll */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.style.boxShadow = window.scrollY > 20 ? '0 12px 28px -10px rgba(0,0,0,0.08)' : 'none';
+    });
+
+    /* Parallax hero */
+    const heroImg = document.querySelector('.hero-figure img');
+    document.addEventListener('mousemove', (e) => {
+      const x = (window.innerWidth / 2 - e.pageX) / 50;
+      const y = (window.innerHeight / 2 - e.pageY) / 50;
+      if (heroImg) heroImg.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    /* Scroll reveal */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    /* Back to top */
+    document.querySelector('.back-top')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

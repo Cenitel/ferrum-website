@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a3728">
+<title>Узлы крепления лестниц — FERRUM</title>
+<meta name="description" content="Крупные планы узлов крепления ограждений: зажимы стекла, опорные стойки, узлы ДПК. Качество соединений и детали монтажа FERRUM.">
+<link rel="preconnect" href="https://fer-ograda-1.vercel.app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="shell header-layout">
+      <a href="index.html" class="brand" aria-label="FERRUM">
+        <img src="https://fer-ograda-1.vercel.app/web/ferrum.svg" alt="FERRUM">
+        <span>FERRUM</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" id="menuToggle">Меню</button>
+      <nav id="main-nav" class="main-nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="calculator.html">Калькулятор</a>
+        <a href="compare.html">Варианты ограждений</a>
+        <a href="works.html">Работы</a>
+        <a href="nodes.html" class="active">Узлы крепления</a>
+        <a href="order.html">Оформить заказ</a>
+        <a href="specs.html">Материалы и вопросы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <a class="header-cta" href="order.html">Оставить заявку<span class="arrow">→</span></a>
+    </div>
+  </header>
+
+  <!-- Nodes / mounting details -->
+  <section class="section-sm">
+    <div class="shell">
+      <div class="section-head" data-reveal="head" class="s-1">
+        <h2>Узлы крепления <span class="accent">крупным планом</span></h2>
+      </div>
+      <p style="max-width: 600px; margin: 0 auto 48px; color: #5c564f; text-align: center; font-size: 15px;">Каждое соединение продумано: надёжный крепёж, аккуратные стыки, защита от коррозии на всех узлах.</p>
+      <div class="node-grid">
+        <div class="node-card" data-reveal="card" class="s-1" data-large="https://fer-ograda-1.vercel.app/web/work-glass-clamp.webp" data-caption="Зажим стеклянной панели">
+          <img src="https://fer-ograda-1.vercel.app/web/work-glass-clamp.webp" alt="Зажим стекла" loading="lazy">
+          <div class="cap">Зажим стекла</div>
+        </div>
+        <div class="node-card" data-reveal="card" class="s-2" data-large="https://fer-ograda-1.vercel.app/web/work-terrace.webp" data-caption="Крепление к ступени">
+          <img src="https://fer-ograda-1.vercel.app/web/work-terrace.webp" alt="Крепление к ступени" loading="lazy">
+          <div class="cap">Опорная стойка</div>
+        </div>
+        <div class="node-card" data-reveal="card" class="s-3" data-large="https://fer-ograda-1.vercel.app/web/work-dpk-terrace.webp" data-caption="Узел ДПК на лагах">
+          <img src="https://fer-ograda-1.vercel.app/web/work-dpk-terrace.webp" alt="Узел ДПК" loading="lazy">
+          <div class="cap">Узел ДПК</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-main">
+        <h2>Нужен расчёт по узлам?</h2>
+        <div class="footer-action">
+          <a class="button" href="order.html">Оставить заявку<span class="arrow">→</span></a>
+          <a class="button outline" href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp<span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="footer-end">
+        <a href="index.html" class="footer-brand" aria-label="FERRUM">
+          <img src="https://fer-ograda-1.vercel.app/web/ferrum.svg" alt="FERRUM">
+          <span>FERRUM</span>
+        </a>
+        <a href="#" class="back-top">Наверх<span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <div style="padding:24px 0; text-align:center; color: #8a7a68; font-size: 13px; border-top: 1px solid rgba(220,212,196,0.15);">
+      FERRUM — мастерская лестниц и ограждений. Фото работ с fer-ograda-1.vercel.app
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+    <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <button class="light-prev" type="button" aria-label="Предыдущая фотография">‹</button>
+    <div class="lightbox-stage"><img src="" alt=""><div class="lightbox-caption"></div></div>
+    <button class="light-next" type="button" aria-label="Следующая фотография">›</button>
+  </dialog>
+
+  <script>
+    /* Mobile menu */
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('main-nav');
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll('.main-nav a').forEach(a => {
+      a.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+
+    /* Header shadow on scroll */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.style.boxShadow = window.scrollY > 20 ? '0 12px 28px -10px rgba(0,0,0,0.08)' : 'none';
+    });
+
+    /* Lightbox */
+    const lightbox = document.getElementById('lightbox');
+    const lightImg = lightbox.querySelector('.lightbox-stage img');
+    const lightCap = lightbox.querySelector('.lightbox-caption');
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    const prevBtn = lightbox.querySelector('.light-prev');
+    const nextBtn = lightbox.querySelector('.light-next');
+    const galleryItems = document.querySelectorAll('.node-card');
+    let current = 0;
+
+    function openLightbox(items, idx) {
+      current = idx;
+      const item = items[current];
+      const src = item.getAttribute('data-large') || item.querySelector('img').src;
+      const cap = item.getAttribute('data-caption') || item.querySelector('.cap')?.textContent || '';
+      lightImg.src = src;
+      lightCap.textContent = cap;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    galleryItems.forEach((item, i) => item.addEventListener('click', () => openLightbox(galleryItems, i)));
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(galleryItems, (current - 1 + galleryItems.length) % galleryItems.length); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(galleryItems, (current + 1) % galleryItems.length); });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(galleryItems, (current - 1 + galleryItems.length) % galleryItems.length);
+      if (e.key === 'ArrowRight') openLightbox(galleryItems, (current + 1) % galleryItems.length);
+    });
+
+    /* Scroll reveal */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    /* Back to top */
+    document.querySelector('.back-top')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
