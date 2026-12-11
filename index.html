@@ -3,627 +3,536 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FERRUM — Лестницы, фасады, сварочные работы на заказ</title>
-    <meta name="description" content="Производство и монтаж лестниц, фасадов и сварочных изделий. Розничная продажа, замеры, чертежи под ваши параметры. Вызов мастера бесплатно.">
+    <title>МАСТЕРСКАЯ ЛЕСТНИЦ — лестницы, ограждения, мебель из металла под ключ</title>
+    <meta name="description" content="Изготовление лестниц, уличных лестниц и террас, ограждений из ДПК, хрома и стекла, мебели из металла. Бесплатный замер и калькулятор цены онлайн.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg: #0b0f14;
-            --surface: #131b24;
-            --surface-2: #1c2633;
-            --text: #f1f5f9;
-            --text-dim: #94a3b8;
-            --accent: #f59e0b;
-            --accent-hover: #d97706;
-            --steel: #64748b;
-            --border: #243240;
-            --success: #22c55e;
-            --shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
-            --radius: 16px;
-            --max-w: 1200px;
+        :root{
+            --ink:#0a0a0f;
+            --surface:#12121a;
+            --card:#0f0f15;
+            --glass-border: rgba(255,255,255,0.10);
+            --accent:#ff6b00;
+            --accent2:#a855f7;
+            --grad: linear-gradient(135deg, #ff6b00 0%, #a855f7 100%);
+            --text:#fafafa;
+            --muted:#8a8a95;
+            --radius:32px;
+            --maxw:1400px;
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            font-family:'Inter',sans-serif;
+            background:var(--ink);
+            color:var(--text);
+            line-height:1.6;
+            overflow-x:hidden;
         }
-
-        h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
-
-        a { color: inherit; text-decoration: none; }
-        button { cursor: pointer; font-family: inherit; border: none; background: none; }
-
-        ul { list-style: none; }
-
-        img { max-width: 100%; display: block; }
-
-        /* Utilities */
-        .container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
-        .section { padding: 90px 0; }
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
+        h1,h2,h3,.logo{font-family:'Playfair Display',serif}
+        a{color:inherit;text-decoration:none}
+        button{cursor:pointer;font-family:inherit;border:none;background:none}
+        ul{list-style:none}
+        img{max-width:100%;display:block}
+        .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+        .section{padding:78px 0}
+        .badge{
+            display:inline-flex;align-items:center;gap:8px;
+            padding:7px 18px;border-radius:999px;background:rgba(255,107,0,0.10);
+            border:1px solid rgba(255,107,0,0.35);color:var(--accent);
+            font-size:0.8rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase
         }
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-dim);
-            font-size: 1.125rem;
-            max-width: 700px;
-            margin: 0 auto 60px;
-        }
-        .badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            font-size: 0.875rem;
-            color: var(--text-dim);
-            margin-bottom: 16px;
-        }
-
-        /* Background glow */
-        .glow {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
+        .badge.purple{background:rgba(168,85,247,0.10);border-color:rgba(168,85,247,0.35);color:var(--accent2)}
+        .badge.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+        .glow{
+            position:fixed;inset:0;z-index:-1;pointer-events:none;
             background:
-                radial-gradient(circle at 20% 30%, rgba(245,158,11,0.15) 0%, transparent 45%),
-                radial-gradient(circle at 80% 70%, rgba(99,102,241,0.1) 0%, transparent 45%);
-            pointer-events: none;
+                radial-gradient(circle at 20% 30%, rgba(255,107,0,0.15) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(168,85,247,0.11) 0%, transparent 45%);
         }
-
-        /* Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(11,15,20,0.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+        /* header */
+        header{position:sticky;top:0;z-index:300;background:rgba(10,10,15,0.8);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.06)}
+        .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+        .logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:900;font-size:1.18rem;letter-spacing:-0.01em;line-height:1.15}
+        .logo img{width:36px;height:36px;object-fit:contain;border-radius:8px;border:2px solid var(--text);flex-shrink:0}
+        .logo .accent{color:var(--accent)}
+        /* slide-out navigation */
+        .nav-links{
+            position:fixed;top:0;right:0;height:100vh;width:340px;max-width:85vw;
+            background:var(--surface);border-left:1px solid var(--glass-border);
+            display:flex;flex-direction:column;align-items:stretch;gap:4px;
+            padding:96px 28px 40px;
+            transform:translateX(100%);transition:transform .35s ease;
+            box-shadow:-30px 0 70px -20px rgba(0,0,0,0.75);
+            z-index:310;overflow-y:auto;
         }
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 20px;
+        .nav-links.open{transform:translateX(0)}
+        .nav-links a{color:var(--muted);font-size:0.95rem;font-weight:500;transition:color .2s,background .2s;letter-spacing:0.02em;padding:11px 12px;border-radius:10px;width:100%}
+        .nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,0.04)}
+        .nav-links a.btn-primary{margin-top:18px;text-align:center;color:#0a0a0f;padding:13px 20px;background:var(--grad)}
+        .nav-links a.btn-primary:hover{color:#0a0a0f;filter:brightness(1.15);transform:translateY(-2px)}
+        .nav-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:250}
+        .nav-backdrop.open{opacity:1;visibility:visible}
+        .btn-primary{background:var(--grad);color:#0a0a0f;padding:12px 28px;border-radius:14px;font-weight:700;font-size:0.88rem;letter-spacing:0.05em;text-transform:uppercase;transition:transform .25s,filter .25s;box-shadow:0 14px 28px -7px rgba(255,107,0,0.45)}
+        .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.15)}
+        .menu-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:34px;height:24px;cursor:pointer;position:fixed;top:18px;right:24px;z-index:330;padding:0}
+        .menu-btn span{display:block;height:2px;width:100%;background:var(--text);border-radius:2px;transition:.3s}
+        /* pair layout: combined card left + calculator right */
+        .pair{display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:stretch}
+        .pair.reverse{grid-template-columns:0.8fr 1.2fr}
+        /* big combined card (text + photo inside) */
+        .card{
+            position:relative;z-index:3;
+            border:2px solid var(--text);
+            border-radius:var(--radius);
+            padding:42px 36px;
+            background:var(--card);
+            box-shadow:0 30px 70px -14px rgba(0,0,0,0.6);
+            display:flex;flex-direction:column;gap:16px;
+            min-height:480px;
         }
-        .logo {
-            font-weight: 900;
-            font-size: 1.75rem;
-            letter-spacing: 0.04em;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .card.purple{border-color:rgba(168,85,247,0.9)}
+        .card.white{border-color:rgba(255,255,255,0.9)}
+        .card.accent{border-color:rgba(255,107,0,0.9)}
+        .card .tag{font-size:0.72rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px}
+        .card .tag.purple{color:var(--accent2)}
+        .card h1{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.02;letter-spacing:-0.03em;color:var(--text);margin:0}
+        .card h1 .dot{font-style:italic;color:var(--text)}
+        .card p{color:var(--muted);font-size:0.96rem;line-height:1.65;max-width:460px;margin:0}
+        .card p b{color:var(--text)}
+        .chips{display:flex;flex-wrap:wrap;gap:10px}
+        .chip{
+            padding:8px 16px;border-radius:12px;border:1px solid var(--glass-border);
+            background:rgba(255,255,255,0.04);color:var(--text);font-size:0.8rem;font-weight:600
         }
-        .logo span { color: var(--accent); }
-        .logo::before {
-            content: "";
-            width: 34px; height: 34px;
-            border: 2px solid var(--accent);
-            border-radius: 6px;
-            display: block;
+        .chip.accent{border-color:rgba(255,107,0,0.45);color:var(--accent)}
+        .chip.purple{border-color:rgba(168,85,247,0.45);color:var(--accent2)}
+        /* photo area INSIDE the combined card */
+        .photo-inside{
+            margin-top:8px;flex:1;min-height:180px;
+            border:2px dashed var(--glass-border);
+            border-radius:22px;
+            background:radial-gradient(circle at 50% 40%, rgba(255,107,0,0.08), transparent 65%),
+                        radial-gradient(circle at 80% 80%, rgba(168,85,247,0.06), transparent 55%);
+            display:grid;place-items:center;
+            color:var(--muted);font-size:2.4rem;
         }
-        .nav-links { display: flex; gap: 32px; align-items: center; }
-        .nav-links a {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s;
+        .photo-inside.purple{background:radial-gradient(circle at 50% 40%, rgba(168,85,247,0.09), transparent 65%),radial-gradient(circle at 20% 80%, rgba(255,107,0,0.05), transparent 55%)}
+        /* calculator / options panel on the right */
+        .calc-panel{position:relative;z-index:3;background:var(--surface);border:1px solid var(--glass-border);border-radius:var(--radius);padding:30px 26px;box-shadow:0 24px 60px -12px rgba(0,0,0,0.55);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+        .calc-panel::before{content:"";position:absolute;top:-35%;right:-25%;width:70%;height:70%;background:radial-gradient(circle,rgba(255,107,0,0.16),transparent 70%);filter:blur(18px);pointer-events:none}
+        .calc-panel h3{font-size:1.3rem;margin-bottom:22px;letter-spacing:-0.02em}
+        .calc-field{margin-bottom:18px}
+        .calc-label{display:block;font-size:0.78rem;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em}
+        .calc-select,.calc-input{
+            width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--glass-border);
+            background:rgba(10,10,15,0.55);color:var(--text);font-family:inherit;font-size:0.93rem;transition:border-color .2s,box-shadow .2s
         }
-        .nav-links a:hover, .nav-links a.active { color: var(--text); }
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: transform 0.2s, background 0.2s;
-            box-shadow: 0 10px 20px -5px rgba(245,158,11,0.35);
+        .calc-select:focus,.calc-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,0,0.2)}
+        .calc-total{
+            margin-top:24px;padding-top:18px;border-top:1px solid var(--glass-border);
+            display:flex;flex-direction:column;gap:6px;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
-        .btn-ghost {
-            background: var(--surface-2);
-            color: var(--text);
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            border: 1px solid var(--border);
-            transition: background 0.2s;
+        .calc-total .lab{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.14em;font-weight:700}
+        .calc-total .val{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:900;color:var(--text)}
+        .calc-total .val span{color:var(--accent)}
+        .calc-note{font-size:0.75rem;color:var(--muted);margin-top:6px}
+        /* options list */
+        .option-panel{justify-content:center}
+        .panel-head{margin-bottom:20px}
+        .panel-badge{
+            display:inline-flex;align-items:center;gap:8px;
+            padding:5px 12px;border-radius:999px;border:1px solid rgba(255,107,0,0.35);
+            background:rgba(255,107,0,0.10);color:var(--accent);
+            font-size:0.68rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px
         }
-        .btn-ghost:hover { background: var(--surface); }
-        .menu-btn {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            width: 26px; height: 20px;
+        .panel-badge.purple{border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.1);color:var(--accent2)}
+        .panel-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+        .option-panel h3{font-size:1.3rem;margin-bottom:6px;letter-spacing:-0.02em}
+        .panel-sub{color:var(--muted);font-size:0.88rem;line-height:1.5;margin:0}
+        .opt-list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+        .opt-item{
+            position:relative;display:flex;align-items:center;gap:14px;
+            padding:12px 14px;border-radius:14px;border:1px solid var(--glass-border);
+            background:rgba(255,255,255,0.03);cursor:pointer;
+            transition:transform .25s,border-color .25s,background .25s,box-shadow .25s
         }
-        .menu-btn span {
-            display: block; height: 2px; background: var(--text);
-            border-radius: 2px; transition: 0.3s;
+        .opt-item:hover{border-color:rgba(255,107,0,0.5);background:rgba(255,107,0,0.06);transform:translateX(3px)}
+        .opt-item:has(input:checked){border-color:rgba(255,107,0,0.7);background:rgba(255,107,0,0.10);box-shadow:inset 0 0 0 1px rgba(255,107,0,0.25)}
+        .opt-item input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
+        .opt-body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+        .opt-title{font-size:0.95rem;font-weight:600;color:var(--text);line-height:1.3}
+        .opt-desc{font-size:0.78rem;color:var(--muted);line-height:1.35}
+        .opt-price{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0}
+        .panel-cta{
+            margin-top:24px;display:block;text-align:center;padding:13px;border-radius:14px;
+            background:var(--grad);color:#0a0a0f;font-weight:700;font-size:0.88rem;letter-spacing:0.02em;
+            transition:transform .25s,filter .25s;box-shadow:0 14px 28px -8px rgba(255,107,0,0.4)
         }
-
-        /* Hero */
-        .hero { position: relative; padding: 120px 0 100px; overflow: hidden; }
-        .hero::before {
-            content: "";
-            position: absolute; inset: 0;
-            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-            opacity: 0.35; z-index: -1;
-            filter: brightness(0.4);
+        .panel-cta:hover{transform:translateY(-2px);filter:brightness(1.15)}
+        /* works */
+        .section-title{font-size:clamp(1.7rem,2.8vw,2.25rem);line-height:1.12;letter-spacing:-0.02em;margin-bottom:10px}
+        .section-subtitle{color:var(--muted);font-size:0.95rem;line-height:1.6;max-width:560px}
+        .works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+        .work{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--glass-border);aspect-ratio:4/5;background:var(--surface);cursor:pointer}
+        .work img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+        .work.loaded img{opacity:1}
+        .work-overlay{
+            position:absolute;inset:0;
+            background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.85) 100%);
+            display:flex;flex-direction:column;justify-content:flex-end;padding:26px;opacity:0;transition:opacity .35s
         }
-        .hero-content {
-            max-width: 640px;
-            position: relative;
-            z-index: 1;
-            animation: fadeUp 0.8s ease both;
+        .work:hover .work-overlay{opacity:1}
+        .work-tag{font-size:0.75rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+        .work-title{font-size:1.05rem;color:var(--text)}
+        /* bottom cta */
+        .bottom-cta{
+            text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,107,0,0.08),transparent 50%);
+            border-top:1px solid var(--glass-border);padding:70px 24px;margin-top:40px
         }
-        .hero .badge { margin-bottom: 20px; }
-        .hero h1 {
-            font-size: clamp(2.2rem, 6vw, 4rem);
-            line-height: 1.1;
-            margin-bottom: 24px;
-            letter-spacing: -0.03em;
+        .bottom-cta h2{font-size:1.9rem;line-height:1.15;margin-bottom:14px;letter-spacing:-0.02em}
+        .bottom-cta p{color:var(--muted);margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto;font-size:0.98rem}
+        /* contact */
+        .contact{padding-bottom:110px}
+        .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+        .info-item{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start}
+        .icn{width:46px;height:46px;border-radius:14px;background:var(--surface);border:1px solid var(--glass-border);display:grid;place-items:center;color:var(--accent);flex-shrink:0;font-size:1.3rem}
+        .info-item div h3{font-size:1.05rem;margin-bottom:4px;color:var(--text)}
+        .info-item div p{color:var(--muted);font-size:0.95rem}
+        .form-card{background:var(--surface);border:1px solid var(--glass-border);border-radius:var(--radius);padding:32px 28px}
+        .form-card h3{margin-bottom:24px;font-size:1.22rem}
+        .form-group{margin-bottom:22px}
+        .form-group label{display:block;color:var(--muted);font-size:0.85rem;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+        .form-group input,.form-group select,.form-group textarea{
+            width:100%;padding:13px 15px;border-radius:16px;border:1px solid var(--glass-border);
+            background:rgba(10,10,15,0.5);color:var(--text);font-family:inherit;font-size:0.95rem;transition:border-color .2s,box-shadow .2s
         }
-        .hero h1 span { color: var(--accent); }
-        .hero p {
-            color: var(--text-dim);
-            font-size: 1.18rem;
-            margin-bottom: 34px;
-            max-width: 520px;
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,0,0.2)}
+        .form-group textarea{resize:vertical;min-height:135px}
+        .checkbox-group{display:flex;align-items:flex-start;gap:10px;margin-bottom:26px}
+        .checkbox-group input{width:auto;margin-top:4px;accent-color:var(--accent)}
+        .checkbox-group label{font-size:0.85rem;color:var(--muted);line-height:1.5;cursor:pointer}
+        .checkbox-group label a{color:var(--text);text-decoration:underline}
+        .form-card .btn-primary{width:100%;padding:14px;font-size:1rem}
+        /* footer */
+        footer{border-top:1px solid var(--glass-border);padding:60px 0 30px;color:var(--muted)}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:44px}
+        .footer-brand .logo{margin-bottom:14px;display:block}
+        .footer-brand p{font-size:0.9rem;line-height:1.7;max-width:300px}
+        .footer-col h4{color:var(--text);font-size:1rem;margin-bottom:18px}
+        .footer-col ul li{margin-bottom:12px;font-size:0.95rem}
+        .footer-col ul li:hover{color:var(--text)}
+        .socials{display:flex;gap:12px;margin-top:18px}
+        .socials a{width:44px;height:44px;border-radius:14px;border:1px solid var(--glass-border);display:grid;place-items:center;color:var(--muted);transition:.25s}
+        .socials a:hover{border-color:var(--accent);color:var(--accent)}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--glass-border);font-size:0.85rem}
+        /* reveal */
+        .reveal{opacity:0;transform:translateY(42px);transition:all .9s ease}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        .reveal-delay{transition-delay:.2s}
+        /* modal */
+        .modal{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.82);backdrop-filter:blur(12px)}
+        .modal.open{display:flex}
+        .modal-content{background:var(--surface);border:1px solid var(--glass-border);border-radius:var(--radius);width:100%;max-width:520px;padding:42px 34px;position:relative;transform:scale(.95);transition:transform .3s;backdrop-filter:blur(20px)}
+        .modal.open .modal-content{transform:scale(1)}
+        .modal-close{position:absolute;top:14px;right:16px;font-size:1.8rem;color:var(--muted)}
+        .modal h3{font-size:1.38rem;margin-bottom:10px}
+        .modal p{color:var(--muted);margin-bottom:24px;font-size:0.95rem}
+        .success-check{width:56px;height:56px;border-radius:50%;background:rgba(34,197,94,0.15);border:2px solid #22c55e;display:grid;place-items:center;margin:0 auto 20px;color:#22c55e;font-size:1.8rem}
+        /* responsive */
+        @media(max-width:1080px){
+            .pair,.pair.reverse{grid-template-columns:1fr}
+            .card{min-height:auto;padding:40px 32px}
+            .calc-panel{margin-top:24px}
         }
-        .hero-actions {
-            display: flex; gap: 14px; flex-wrap: wrap;
+        @media(max-width:768px){
+            .section{padding:60px 0}
+            .card h1{font-size:2.1rem}
+            .photo-inside{min-height:180px;font-size:2.4rem}
+            .logo{font-size:1.05rem}
+            .logo img{width:32px;height:32px}
         }
-
-        /* Services */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 24px;
-        }
-        .service-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 32px 26px;
-            transition: transform 0.3s, border-color 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .service-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-        }
-        .service-card::before {
-            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-            background: linear-gradient(90deg, var(--accent), transparent);
-            transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
-        }
-        .service-card:hover::before { transform: scaleX(1); }
-        .service-icon {
-            width: 56px; height: 56px;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            color: var(--accent);
-        }
-        .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
-        .service-card p { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 22px; line-height: 1.55; }
-        .service-card ul { color: var(--text-dim); font-size: 0.9rem; }
-        .service-card li { margin-bottom: 8px; padding-left: 20px; position: relative; }
-        .service-card li::before {
-            content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: bold;
-        }
-
-        /* Process */
-        .process {
-            background: var(--surface);
-        }
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 30px;
-            margin-top: 60px;
-        }
-        .step {
-            text-align: center;
-            padding: 30px 20px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            position: relative;
-        }
-        .step.num::before {
-            content: attr(data-num);
-            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-            background: var(--surface); padding: 0 14px;
-            font-family: 'Playfair Display', serif;
-            font-weight: 900; font-size: 2rem; color: var(--accent);
-        }
-        .step h3 { margin: 24px 0 10px; font-size: 1.25rem; }
-        .step p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.55; }
-
-        /* Why us */
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 26px;
-        }
-        .why-item {
-            display: flex; gap: 16px; align-items: flex-start;
-        }
-        .why-item .num {
-            width: 34px; height: 34px;
-            border-radius: 50%; background: var(--surface-2);
-            border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700; color: var(--accent); flex-shrink: 0;
-        }
-        .why-item h3 { font-size: 1.1rem; margin-bottom: 6px; }
-        .why-item p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.55; }
-
-        /* CTA */
-        .cta {
-            text-align: center;
-            background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface) 100%);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 70px 24px;
-            margin-top: 20px;
-        }
-        .cta h2 { font-size: 2rem; margin-bottom: 14px; }
-        .cta p { color: var(--text-dim); margin-bottom: 30px; max-width: 560px; margin-left: auto; margin-right: auto; }
-
-        /* Contact form */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 60px;
-        }
-        .info-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
-        .info-item .icn {
-            width: 40px; height: 40px; border-radius: 10px; background: var(--surface-2);
-            border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-            color: var(--accent); flex-shrink: 0; font-size: 1.1rem;
-        }
-        .info-item div h3 { font-size: 1.05rem; margin-bottom: 4px; }
-        .info-item div p { color: var(--text-dim); font-size: 0.95rem; }
-        .form-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 36px 30px;
-        }
-        .form-card h3 { margin-bottom: 24px; font-size: 1.4rem; }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px; font-weight: 500; }
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%; padding: 12px 14px; border-radius: 10px;
-            border: 1px solid var(--border); background: var(--bg);
-            color: var(--text); font-family: inherit; font-size: 0.95rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none; border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
-        }
-        .form-group textarea { resize: vertical; min-height: 110px; }
-        .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 22px; }
-        .checkbox-group input { width: auto; margin-top: 3px; accent-color: var(--accent); }
-        .checkbox-group label { font-size: 0.9rem; color: var(--text-dim); line-height: 1.4; cursor: pointer; }
-        .checkbox-group label a { color: var(--text); text-decoration: underline; }
-        .form-card .btn-primary { width: 100%; padding: 14px; font-size: 1rem; }
-
-        /* Footer */
-        footer { border-top: 1px solid var(--border); padding: 50px 0 30px; color: var(--text-dim); }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-        .footer-brand .logo { margin-bottom: 14px; }
-        .footer-brand p { font-size: 0.95rem; line-height: 1.6; max-width: 280px; }
-        .footer-col h4 { color: var(--text); font-size: 1rem; margin-bottom: 18px; }
-        .footer-col ul li { margin-bottom: 12px; font-size: 0.95rem; }
-        .footer-col ul li:hover { color: var(--text); }
-        .socials { display: flex; gap: 12px; margin-top: 16px; }
-        .socials a {
-            width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center; color: var(--text-dim);
-            transition: 0.2s;
-        }
-        .socials a:hover { border-color: var(--accent); color: var(--accent); }
-        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; border-top: 1px solid var(--border); font-size: 0.85rem; }
-
-        /* Scroll reveal */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        .reveal-delay { transition-delay: 0.2s; }
-
-        /* Modal */
-        .modal { display: none; position: fixed; inset: 0; z-index: 200; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); }
-        .modal.open { display: flex; }
-        .modal-content {
-            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-            width: 100%; max-width: 520px; padding: 40px 30px; position: relative;
-            transform: scale(0.95); transition: transform 0.3s;
-        }
-        .modal.open .modal-content { transform: scale(1); }
-        .modal-close { position: absolute; top: 14px; right: 16px; font-size: 1.5rem; color: var(--text-dim); }
-        .modal h3 { font-size: 1.6rem; margin-bottom: 10px; }
-        .modal p { color: var(--text-dim); margin-bottom: 24px; font-size: 0.95rem; }
-        .success-check {
-            width: 56px; height: 56px; border-radius: 50%; background: rgba(34,197,94,0.15);
-            border: 2px solid var(--success); display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 20px; color: var(--success); font-size: 1.8rem;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 900px) {
-            .nav-links { position: fixed; inset: 0 0 0 60%; background: var(--surface);
-                flex-direction: column; padding: 80px 30px 40px; gap: 20px; box-shadow: var(--shadow);
-                transform: translateX(100%); transition: transform 0.3s; display: none; }
-            .nav-links.open { display: flex; transform: translateX(0); }
-            .contact-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
-        }
-        @media (max-width: 600px) {
-            .section { padding: 60px 0; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+        @media(max-width:560px){
+            .footer-grid{grid-template-columns:1fr}
+            .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+            .card{padding:32px 24px}
+            .calc-panel{padding:22px}
         }
     </style>
 </head>
 <body>
     <div class="glow"></div>
+    <div class="nav-backdrop" id="navBackdrop"></div>
 
     <header>
         <div class="container topbar">
-            <a href="#" class="logo" onclick="event.preventDefault(); window.scrollTo({top:0,behavior:'smooth'})">FERR<span>UM</span></a>
-            <nav class="nav-links" id="navLinks">
-                <a href="#services">Услуги</a>
-                <a href="#process">Как мы работаем</a>
-                <a href="#portfolio">Проекты</a>
-                <a href="#contact">Контакты</a>
-                <a href="#" class="btn-primary" onclick="openModal()">Вызвать мастера</a>
-            </nav>
-            <a href="#" class="btn-primary d-none" id="navCta" style="display:none;">Вызвать мастера</a>
-            <div class="menu-btn" id="menuBtn" aria-label="Меню">
-                <span></span><span></span><span></span>
-            </div>
+            <a href="#" class="logo" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">
+                <img src="assets/logo.png" alt="Логотип" class="logo-img">
+                <span class="logo-text">МАСТЕРСКАЯ <span class="accent">ЛЕСТНИЦ</span></span>
+            </a>
         </div>
     </header>
+    <div class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></div>
+    <nav class="nav-links" id="navLinks">
+        <a href="#hero" class="active">Главная</a>
+        <a href="#street">Уличные лестницы</a>
+        <a href="#rail">Ограждения</a>
+        <a href="#mebel">Мебель</a>
+        <a href="#works">Работы</a>
+        <a href="#contact">Контакты</a>
+        <a href="#" class="btn-primary" onclick="openModal()">Замер бесплатно</a>
+    </nav>
 
-    <section class="hero">
+    <!-- ГЕРОЙ: Лестница (объединённая рамка: текст + фото, справа калькулятор) -->
+    <section class="hero" id="hero">
         <div class="container">
-            <div class="hero-content reveal">
-                <div class="badge">Производство металлоизделий под ключ</div>
-                <h1>FERRUM<br><span>Сталь, за которой стоит качество</span></h1>
-                <p>Лестницы, фасады, сварочные работы и розничная продажа изделий из металла. Сделаем замеры, разработаем чертеж под ваши параметры и выполним заказ точно в срок.</p>
-                <div class="hero-actions">
-                    <a href="#services" class="btn-primary">Каталог услуг</a>
-                    <a href="#" class="btn-ghost" onclick="openModal()">Вызвать мастера на замер</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="services" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">Наши услуги</h2>
-            <p class="section-subtitle reveal">Полный цикл: от проекта и замеров до изготовления и монтажа на вашем объекте</p>
-            <div class="services-grid">
-                <div class="service-card reveal reveal-delay">
-                    <div class="service-icon">🪜</div>
-                    <h3>Лестницы на заказ</h3>
-                    <p>Маршевые, винтовые, на картусах, с ограждениями из нержавеющей стали и кованых элементов. Под cualquier интерьер.</p>
-                    <ul>
-                        <li>Замер и расчет прочности</li>
-                        <li>Изготовление под ваши размеры</li>
-                        <li>Монтаж «под ключ»</li>
-                    </ul>
-                </div>
-                <div class="service-card reveal reveal-delay">
-                    <div class="service-icon">🏛️</div>
-                    <h3>Фасады и ограждения</h3>
-                    <p>Металлические фасады, козырьки, лестничные ограждения, перила и декоративные элементы для частных домов и коммерческих объектов.</p>
-                    <ul>
-                        <li>Нержавеющая сталь / черный металл</li>
-                        <li>Покрытие порошковой краской</li>
-                        <li>Установка на объекте</li>
-                    </ul>
-                </div>
-                <div class="service-card reveal reveal-delay">
-                    <div class="service-icon">🔥</div>
-                    <h3>Сварочные работы</h3>
-                    <p>Аргонодуговая и ручная дуговая сварка, изготовление каркасов, опор, навесов, беседок и нестандартных металлоконструкций любой сложности.</p>
-                    <ul>
-                        <li>Сварка нержавейки, алюминия, черного металла</li>
-                        <li>Чертежи под параметры заказчика</li>
-                        <li>Выездная сварка на объект</li>
-                    </ul>
-                </div>
-                <div class="service-card reveal reveal-delay">
-                    <div class="service-icon">🛒</div>
-                    <h3>Розничная продажа</h3>
-                    <p>Готовая металлопродукция и комплектующие в наличии и под заказ: поручни, ступени, крепёж, ограждения и фурнитура для лестниц и фасадов.</p>
-                    <ul>
-                        <li>Склад готовой продукции</li>
-                        <li>Доставка по городу и региону</li>
-                        <li>Самовывоз со склада</li>
-                    </ul>
-                </div>
-                <div class="service-card reveal reveal-delay">
-                    <div class="service-icon">📐</div>
-                    <h3>Вызов мастера на замер</h3>
-                    <p>Бесплатный выезд специалиста: замерим проем, проконсультируем по материалам, подберем оптимальное решение и составим смету.</p>
-                    <ul>
-                        <li>Выезд в день обращения</li>
-                        <li>Профессиональные инструменты</li>
-                        <li>Бесплатная консультация</li>
-                    </ul>
-                </div>
-                <div class="service-card reveal reveal-delay">
-                    <div class="service-icon">📋</div>
-                    <h3>Чертежи под заказчика</h3>
-                    <p>Разработаем технические чертежи и 3D-визуализацию под ваши параметры: размеры, нагрузки, материалы, узлы крепления и детали монтажа.</p>
-                    <ul>
-                        <li>Чертежи по вашим эскизам</li>
-                        <li>Согласование перед производством</li>
-                        <li>Точные размеры под объект</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="process" class="process section">
-        <div class="container">
-            <h2 class="section-title reveal">Как мы работаем</h2>
-            <p class="section-subtitle reveal">От вашей идеи до готовой конструкции — 4 простых шага</p>
-            <div class="process-steps">
-                <div class="step reveal" data-num="1">
-                    <h3>Заявка и замер</h3>
-                    <p>Оставьте заявку или вызовите мастера. Мы приедем, замерим объект и обсудим ваши пожелания.</p>
-                </div>
-                <div class="step reveal reveal-delay" data-num="2">
-                    <h3>Чертеж и сметa</h3>
-                    <p>Инженер разработает чертеж под ваши параметры, подберет материалы и рассчитает точную стоимость.</p>
-                </div>
-                <div class="step reveal reveal-delay" data-num="3">
-                    <h3>Производство</h3>
-                    <p>Изготавливаем изделие на собственном производстве с контролем качества на каждом этапе.</p>
-                </div>
-                <div class="step reveal reveal-delay" data-num="4">
-                    <h3>Монтаж и сдача</h3>
-                    <p>Доставляем и монтируем конструкцию на объекте. Принимаете работу — получаете гарантию.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="why" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">Почему выбирают FERRUM</h2>
-            <div class="why-grid">
-                <div class="why-item reveal">
-                    <div class="num">1</div>
-                    <div>
-                        <h3>Собственное производство</h3>
-                        <p>Полный цикл от чертежа до монтажа без переплаты посредникам.</p>
+            <div class="pair reveal">
+                <div class="card reveal reveal-delay">
+                    <div class="tag dot">Наша специализация</div>
+                    <h1>ЛЕСТНИЦА<span class="dot">.</span></h1>
+                    <p>Изготавливаем из <b>металла</b> — сталь, нержавеющая сталь, стекло, ДПК и хром. Любая сложность: маршевая, винтовая, на косоурах, с ограждением под ключ.</p>
+                    <div class="chips">
+                        <span class="chip accent">Черный металл</span>
+                        <span class="chip">Нержавеющая сталь</span>
+                        <span class="chip accent">Стекло + хром</span>
+                        <span class="chip">ДСП / композит</span>
                     </div>
+                    <div class="photo-inside">📷</div>
                 </div>
-                <div class="why-item reveal reveal-delay">
-                    <div class="num">2</div>
-                    <div>
-                        <h3>Индивидуальные параметры</h3>
-                        <p>Любая сложность и размер — мы изготавливаем строго под ваш объект.</p>
+                <div class="calc-panel reveal reveal-delay">
+                    <h3>Калькулятор цены</h3>
+                    <div class="calc-field">
+                        <label class="calc-label" for="calcType">Тип лестницы</label>
+                        <select class="calc-select" id="calcType">
+                            <option value="1">Маршевая (прямая)</option>
+                            <option value="1.25">Винтовая</option>
+                            <option value="1.35">На косоурах / картусах</option>
+                            <option value="1.5">С поворотом и площадкой</option>
+                        </select>
                     </div>
-                </div>
-                <div class="why-item reveal reveal-delay">
-                    <div class="num">3</div>
-                    <div>
-                        <h3>Бесплатный замер</h3>
-                        <p>Мастер приедет в удобное время, проконсультирует и составит смету бесплатно.</p>
+                    <div class="calc-field">
+                        <label class="calc-label" for="calcMaterial">Материал</label>
+                        <select class="calc-select" id="calcMaterial">
+                            <option value="1">Черный металл + порошковая краска</option>
+                            <option value="1.4">Нержавеющая сталь</option>
+                            <option value="1.6">Металл + дерево / стекло</option>
+                        </select>
                     </div>
-                </div>
-                <div class="why-item reveal reveal-delay">
-                    <div class="num">4</div>
-                    <div>
-                        <h3>Гарантия качества</h3>
-                        <p>Гарантия на изделия и монтаж. Работаем по договору с фиксированной ценой.</p>
+                    <div class="calc-field">
+                        <label class="calc-label" for="calcHeight">Высота подъема (м)</label>
+                        <input class="calc-input" type="number" id="calcHeight" value="3" min="1" max="12" step="0.5">
+                    </div>
+                    <div class="calc-field">
+                        <label class="calc-label" for="calcSteps">Количество ступеней</label>
+                        <input class="calc-input" type="number" id="calcSteps" value="14" min="3" max="60">
+                    </div>
+                    <div class="calc-field">
+                        <label class="calc-label" for="calcRailing">Ограждение</label>
+                        <select class="calc-select" id="calcRailing">
+                            <option value="0">Без ограждения</option>
+                            <option value="18000">Металлические поручни (за пог.м)</option>
+                            <option value="32000">Стекло + хром (за пог.м)</option>
+                            <option value="26000">ДСП / композит (за пог.м)</option>
+                        </select>
+                    </div>
+                    <div class="calc-total">
+                        <div class="lab">Ориентировочная стоимость</div>
+                        <div class="val"><span id="calcTotal">0</span> <span>₽</span></div>
+                        <div class="calc-note">Точная цена после бесплатного замера мастера</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="cta reveal">
+    <!-- Уличные лестницы и террасы -->
+    <section id="street" class="section">
+        <div class="container">
+            <div class="pair reveal">
+                <div class="card purple reveal reveal-delay">
+                    <div class="tag purple dot">Уличные лестницы</div>
+                    <h1>УЛИЧНАЯ ЛЕСТНИЦА<br>И ТЕРРАСА<span class="dot">.</span></h1>
+                    <p>Выход на террасу, крыльца, уличные марши с защитой от коррозии и цветным порошковым покрычением.</p>
+                    <div class="chips">
+                        <span class="chip accent">Черный металл</span>
+                        <span class="chip">Порошковая краска</span>
+                        <span class="chip purple">Нержавеющая сталь</span>
+                        <span class="chip">Антикоррозийная обработка</span>
+                    </div>
+                    <div class="photo-inside purple">🏠</div>
+                </div>
+                <div class="calc-panel option-panel reveal reveal-delay">
+                    <div class="panel-head">
+                        <span class="panel-badge purple">Уличные лестницы</span>
+                        <h3>Варианты и цены</h3>
+                        <p class="panel-sub">Выберите подходящий вариант — точную стоимость рассчитаем после бесплатного замера.</p>
+                    </div>
+                    <div class="opt-list">
+                        <label class="opt-item">
+                            <input type="radio" name="street" checked>
+                            <span class="opt-body"><span class="opt-title">Крыльцо на косоурах</span><span class="opt-desc">Металл + порошковая краска</span></span>
+                            <span class="opt-price">от 45 000 ₽</span>
+                        </label>
+                        <label class="opt-item">
+                            <input type="radio" name="street">
+                            <span class="opt-body"><span class="opt-title">Уличный маршевый пролет</span><span class="opt-desc">С антикоррозийной защитой</span></span>
+                            <span class="opt-price">от 55 000 ₽</span>
+                        </label>
+                        <label class="opt-item">
+                            <input type="radio" name="street">
+                            <span class="opt-body"><span class="opt-title">Террасная лестница с ограждением</span><span class="opt-desc">Под ключ, с монтажом</span></span>
+                            <span class="opt-price">от 62 000 ₽</span>
+                        </label>
+                    </div>
+                    <a href="#" class="panel-cta" onclick="openModal()">Рассчитать точную цену</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ограждения -->
+    <section id="rail" class="section">
+        <div class="container">
+            <div class="pair reveal">
+                <div class="card reveal reveal-delay">
+                    <div class="tag dot">Ограждения</div>
+                    <h1>ОГРАЖДЕНИЕ<span class="dot">.</span></h1>
+                    <p>Сделано из <b>ДПК, хромированной нержавеющей стали и закаленного стекла</b> — современное оформление лестниц и балконов.</p>
+                    <div class="chips">
+                        <span class="chip purple">ДПК композит</span>
+                        <span class="chip accent">Хром / нержавеющая сталь</span>
+                        <span class="chip purple">Закаленное стекло</span>
+                        <span class="chip">Триплекс</span>
+                    </div>
+                    <div class="photo-inside">🛡️</div>
+                </div>
+                <div class="calc-panel option-panel reveal reveal-delay">
+                    <div class="panel-head">
+                        <span class="panel-badge">Ограждения</span>
+                        <h3>Выбор ограждения</h3>
+                        <p class="panel-sub">Подберите материал перил под ваш интерьер и фасад.</p>
+                    </div>
+                    <div class="opt-list">
+                        <label class="opt-item">
+                            <input type="radio" name="rail" checked>
+                            <span class="opt-body"><span class="opt-title">Ограждение из ДПК</span><span class="opt-desc">Композит, не гниёт</span></span>
+                            <span class="opt-price">от 22 000 ₽/м</span>
+                        </label>
+                        <label class="opt-item">
+                            <input type="radio" name="rail">
+                            <span class="opt-body"><span class="opt-title">Хромированная нержавейка</span><span class="opt-desc">Глянец, премиум</span></span>
+                            <span class="opt-price">от 28 000 ₽/м</span>
+                        </label>
+                        <label class="opt-item">
+                            <input type="radio" name="rail">
+                            <span class="opt-body"><span class="opt-title">Стекло + хром</span><span class="opt-desc">Прозрачное ограждение</span></span>
+                            <span class="opt-price">от 32 000 ₽/м</span>
+                        </label>
+                        <label class="opt-item">
+                            <input type="radio" name="rail">
+                            <span class="opt-body"><span class="opt-title">Комбинированное</span><span class="opt-desc">ДПК + металл + стекло</span></span>
+                            <span class="opt-price">от 35 000 ₽/м</span>
+                        </label>
+                    </div>
+                    <a href="#" class="panel-cta" onclick="openModal()">Подобрать ограждение</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мебель -->
+    <section id="mebel" class="section">
+        <div class="container">
+            <div class="pair reveal">
+                <div class="card accent reveal reveal-delay">
+                    <div class="tag dot">Мебельный цех</div>
+                    <h1>МЕБЕЛЬ<span class="dot">.</span></h1>
+                    <p>Сделано из <b>металла с деревянной или стеклянной столешницей</b> — индустриальный стиль для дома, офиса и кафе.</p>
+                    <div class="chips">
+                        <span class="chip accent">Черный металл</span>
+                        <span class="chip">Деревянная столешница</span>
+                        <span class="chip purple">Стеклянная столешница</span>
+                        <span class="chip">Порошковая краска</span>
+                    </div>
+                    <div class="photo-inside purple">🛋️</div>
+                </div>
+                <div class="calc-panel option-panel reveal reveal-delay">
+                    <div class="panel-head">
+                        <span class="panel-badge">Мебельный цех</span>
+                        <h3>Виды мебели</h3>
+                        <p class="panel-sub">Столы, стеллажи и кровати из металла — под ваши размеры и цвет.</p>
+                    </div>
+                    <div class="opt-list">
+                        <label class="opt-item">
+                            <input type="radio" name="mebel" checked>
+                            <span class="opt-body"><span class="opt-title">Металлический стол</span><span class="opt-desc">Дерево или стекло</span></span>
+                            <span class="opt-price">от 18 000 ₽</span>
+                        </label>
+                        <label class="opt-item">
+                            <input type="radio" name="mebel">
+                            <span class="opt-body"><span class="opt-title">Стеллаж / полки</span><span class="opt-desc">Любые размеры</span></span>
+                            <span class="opt-price">от 12 000 ₽</span>
+                        </label>
+                        <label class="opt-item">
+                            <input type="radio" name="mebel">
+                            <span class="opt-body"><span class="opt-title">Кровать из металла</span><span class="opt-desc">Индустриальный стиль</span></span>
+                            <span class="opt-price">от 25 000 ₽</span>
+                        </label>
+                    </div>
+                    <a href="#" class="panel-cta" onclick="openModal()">Заказать мебель</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Работы -->
+    <section id="works" class="section">
+        <div class="container">
+            <div class="badge reveal">Готовые объекты</div>
+            <h2 class="section-title reveal reveal-delay" style="text-align:left">Наши работы</h2>
+            <p class="section-subtitle reveal reveal-delay" style="max-width:none;text-align:left;margin-bottom:30px">Фото с ваших объектов добавлю после замеров — пока здесь макеты карточек.</p>
+            <div class="works-grid">
+                <div class="work reveal"><div class="work-overlay"><div class="work-tag">Лестница</div><div class="work-title">Межэтажная, металл</div></div></div>
+                <div class="work reveal reveal-delay"><div class="work-overlay"><div class="work-tag">Терраса</div><div class="work-title">Уличная лестница</div></div></div>
+                <div class="work reveal reveal-delay"><div class="work-overlay"><div class="work-tag">Ограждение</div><div class="work-title">Стекло + хром</div></div></div>
+                <div class="work reveal"><div class="work-overlay"><div class="work-tag">Мебель</div><div class="work-title">Металлический стол</div></div></div>
+                <div class="work reveal reveal-delay"><div class="work-overlay"><div class="work-tag">Лестница</div><div class="work-title">Винтовая, нержавейка</div></div></div>
+                <div class="work reveal reveal-delay"><div class="work-overlay"><div class="work-tag">Ограждение</div><div class="work-title">ДПК композит</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom-cta reveal">
         <h2>Нужен расчет или чертеж под ваши параметры?</h2>
-        <p>Оставьте заявку — и наш мастер свяжется с вами в течение 15 минут для согласования времени замеров.</p>
+        <p>Оставьте заявку — мастер свяжется с вами для согласования бесплатного замера.</p>
         <a href="#" class="btn-primary" onclick="openModal()">Оставить заявку</a>
     </div>
 
-    <section id="contact" class="section">
+    <!-- Контакты -->
+    <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title reveal">Контакты</h2>
-            <p class="section-subtitle reveal">Звоните, пишите или оформите заявку на сайте — вызов мастера бесплатный</p>
+            <h2 class="section-title reveal" style="text-align:left">Контакты</h2>
+            <p class="section-subtitle reveal" style="max-width:none;text-align:left">Звоните, пишите или оформите заявку — вызов мастера бесплатный</p>
             <div class="contact-grid">
                 <div class="reveal">
-                    <div class="info-item">
-                        <div class="icn">📞</div>
-                        <div><h3>Телефон</h3><p>+7 993 421-29-97</p></div>
-                    </div>
-                    <div class="info-item">
-                        <div class="icn">✉️</div>
-                        <div><h3>Email</h3><p>info@ferrum-kazan.ru</p></div>
-                    </div>
-                    <div class="info-item">
-                        <div class="icn">📍</div>
-                        <div><h3>Адрес производства</h3><p>ООО ПСК «Феррум», с. Высокая Гора, ул. Центральная, д. 3</p></div>
-                    </div>
-                    <div class="info-item">
-                        <div class="icn">🕒</div>
-                        <div><h3>Режим работы</h3><p>Пн–Пт 9:00–19:00, по субботам до 17:00</p></div>
-                    </div>
+                    <div class="info-item"><div class="icn">📞</div><div><h3>Телефон</h3><p>+7 993 421-29-97</p></div></div>
+                    <div class="info-item"><div class="icn">✉️</div><div><h3>Email</h3><p>info@masterskaya-lestnic.ru</p></div></div>
+                    <div class="info-item"><div class="icn">📍</div><div><h3>Производство</h3><p>Мастерская лестниц — изготовление под заказ</p></div></div>
+                    <div class="info-item"><div class="icn">🕒</div><div><h3>Режим работы</h3><p>Пн–Пт 9:00–19:00, суббота до 17:00</p></div></div>
                 </div>
                 <div class="form-card reveal reveal-delay">
                     <h3>Вызвать мастера на замер</h3>
-                    <form id="orderForm" action="https://formspree.io/f/ВАШ_ИД_ФОРМЫ" method="POST">
-                        <input type="hidden" name="_subject" value="Новая заявка с сайта FERRUM">
-                        <div class="form-group">
-                            <label for="name">Ваше имя</label>
-                            <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Телефон</label>
-                            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="service">Услуга</label>
-                            <select id="service" name="service">
-                                <option>Лестница на заказ</option>
-                                <option>Фасад / ограждение</option>
-                                <option>Сварочные работы</option>
-                                <option>Чертеж под параметры</option>
-                                <option>Розничная покупка</option>
-                                <option>Другое</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Комментарий / адрес объекта</label>
-                            <textarea id="message" name="message" placeholder="Напишите, что нужно изготовить, и адрес для замеров"></textarea>
-                        </div>
-                        <div class="checkbox-group">
-                            <input type="checkbox" id="agree" required>
-                            <label for="agree">Я согласен на обработку персональных данных <a href="#">(политика конфиденциальности)</a></label>
-                        </div>
+                    <form id="orderForm">
+                        <div class="form-group"><label for="name">Ваше имя</label><input type="text" id="name" placeholder="Иван Иванов" required></div>
+                        <div class="form-group"><label for="phone">Телефон</label><input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required></div>
+                        <div class="form-group"><label for="service">Услуга</label><select id="service"><option>Лестница на заказ</option><option>Уличная лестница / терраса</option><option>Ограждение (ДПК, хром, стекло)</option><option>Мебель из металла</option><option>Чертеж под параметры</option><option>Другое</option></select></div>
+                        <div class="form-group"><label for="message">Комментарий / адрес объекта</label><textarea id="message" placeholder="Что нужно изготовить и адрес для замеров"></textarea></div>
+                        <div class="checkbox-group"><input type="checkbox" id="agree" required><label for="agree">Я согласен на обработку персональных данных <a href="#">(политика конфиденциальности)</a></label></div>
                         <button type="submit" class="btn-primary">Отправить заявку</button>
                     </form>
-                    <p style="margin-top:14px; font-size:0.85rem; color:var(--text-dim);">Вызов мастера на замер — бесплатно</p>
+                    <p style="margin-top:14px;font-size:0.8rem;color:var(--muted);">Вызов мастера на замер — бесплатно</p>
                 </div>
             </div>
         </div>
@@ -633,176 +542,116 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="#" class="logo">FERR<span>UM</span></a>
-                    <p>Лестницы, фасады, сварочные работы и розничная продажа металлоизделий. Изготовление под ваши параметры с чертежом и монтажом под ключ.</p>
-                    <div class="socials">
-                        <a href="#" aria-label="WhatsApp">📱</a>
-                        <a href="#" aria-label="Telegram">✈️</a>
-                        <a href="#" aria-label="VK">📘</a>
-                        <a href="#" aria-label="YouTube">▶️</a>
-                    </div>
+                    <a href="#" class="logo" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">
+                        <img src="assets/logo.png" alt="Логотип" class="logo-img">
+                        <span class="logo-text">МАСТЕРСКАЯ <span class="accent">ЛЕСТНИЦ</span></span>
+                    </a>
+                    <p>Лестницы, уличные лестницы и террасы, ограждения из ДПК, хрома и стекла, мебель из металла. Изготовление под ваши параметры с чертежом и монтажом под ключ.</p>
+                    <div class="socials"><a href="#" aria-label="WhatsApp">📱</a><a href="#" aria-label="Telegram">✈️</a><a href="#" aria-label="VK">📘</a><a href="#" aria-label="YouTube">▶️</a></div>
                 </div>
-                <div class="footer-col">
-                    <h4>Услуги</h4>
-                    <ul>
-                        <li><a href="#services">Лестницы</a></li>
-                        <li><a href="#services">Фасады</a></li>
-                        <li><a href="#services">Сварка</a></li>
-                        <li><a href="#services">Розница</a></li>
-                        <li><a href="#services">Чертежи</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Компания</h4>
-                    <ul>
-                        <li><a href="#process">Как мы работаем</a></li>
-                        <li><a href="#why">Преимущества</a></li>
-                        <li><a href="#contact">Контакты</a></li>
-                        <li><a href="#">Договор оферта</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Быстрый вызов</h4>
-                    <ul>
-                        <li><a href="#" class="btn-ghost" style="width:100%; text-align:left; padding:10px 14px;" onclick="openModal()">Вызвать мастера</a></li>
-                    </ul>
-                </div>
+                <div class="footer-col"><h4>Услуги</h4><ul><li><a href="#hero">Лестница</a></li><li><a href="#street">Уличные лестницы и террасы</a></li><li><a href="#rail">Ограждения</a></li><li><a href="#mebel">Мебель</a></li></ul></div>
+                <div class="footer-col"><h4>Компания</h4><ul><li><a href="#works">Наши работы</a></li><li><a href="#contact">Контакты</a></li><li><a href="#">Договор оферта</a></li></ul></div>
+                <div class="footer-col"><h4>Быстрый вызов</h4><ul><li><a href="#" class="btn-primary" style="display:block;width:fit-content;padding:8px 16px;font-size:0.85rem;" onclick="openModal()">Вызвать мастера</a></li></ul></div>
             </div>
-            <div class="footer-bottom">
-                <span>© 2026 FERRUM. Все права защищены.</span>
-                <span>Дизайн и разработка</span>
-            </div>
+            <div class="footer-bottom"><span>© 2026 МАСТЕРСКАЯ ЛЕСТНИЦ. Все права защищены.</span><span>Дизайн и разработка</span></div>
         </div>
     </footer>
 
-    <!-- Modal -->
     <div class="modal" id="modal">
         <div class="modal-content">
             <div class="modal-close" onclick="closeModal()">&times;</div>
             <div class="success-check" id="modalCheck" style="display:none;">✓</div>
             <h3 id="modalTitle">Вызвать мастера на замер</h3>
-            <p id="modalText">Оставьте заявку, и мы свяжемся с вами для согласования даты и времени выезда специалиста.</p>
+            <p id="modalText">Оставьте заявку, и мы согласуем дату и время бесплатного выезда специалиста.</p>
             <form id="modalForm" style="display:block;">
-                <div class="form-group" style="margin-bottom:16px;">
-                    <label>Имя</label>
-                    <input type="text" required style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-                </div>
-                <div class="form-group" style="margin-bottom:16px;">
-                    <label>Телефон</label>
-                    <input type="tel" required style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-                </div>
-                <div class="form-group" style="margin-bottom:20px;">
-                    <label>Услуга</label>
-                    <select style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-                        <option>Лестница</option><option>Фасад</option><option>Сварка</option><option>Чертеж</option><option>Розница</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-primary" style="width:100%; padding:12px;">Отправить заявку</button>
+                <div class="form-group" style="margin-bottom:16px;"><label>Имя</label><input type="text" required style="width:100%;padding:10px 12px;border-radius:16px;border:1px solid var(--glass-border);background:rgba(10,10,15,0.5);color:var(--text);"></div>
+                <div class="form-group" style="margin-bottom:16px;"><label>Телефон</label><input type="tel" required style="width:100%;padding:10px 12px;border-radius:16px;border:1px solid var(--glass-border);background:rgba(10,10,15,0.5);color:var(--text);"></div>
+                <div class="form-group" style="margin-bottom:20px;"><label>Услуга</label><select style="width:100%;padding:10px 12px;border-radius:16px;border:1px solid var(--glass-border);background:rgba(10,10,15,0.5);color:var(--text);"><option>Лестница</option><option>Ограждение</option><option>Мебель</option><option>Чертеж</option></select></div>
+                <button type="submit" class="btn-primary" style="width:100%;padding:12px;">Отправить заявку</button>
             </form>
-            <div id="modalSuccess" style="display:none; text-align:center;">
+            <div id="modalSuccess" style="display:none;text-align:center;">
                 <div class="success-check">✓</div>
                 <h3 style="margin-bottom:8px;">Заявка принята!</h3>
-                <p style="color:var(--text-dim); font-size:0.95rem;">Мастер свяжется с вами в ближайшее время.</p>
-                <button class="btn-ghost" style="padding:8px 16px; margin-top:14px;" onclick="closeModal()">Закрыть</button>
+                <p style="color:var(--muted);font-size:0.95rem;">Мастер свяжется с вами в ближайшее время.</p>
+                <button class="btn-primary" style="padding:8px 16px;margin-top:14px;font-size:0.85rem;" onclick="closeModal()">Закрыть</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Mobile menu
-        const menuBtn = document.getElementById('menuBtn');
-        const navLinks = document.getElementById('navLinks');
-        let menuOpen = false;
-        menuBtn.addEventListener('click', () => {
-            menuOpen = !menuOpen;
-            navLinks.classList.toggle('open', menuOpen);
-            const spans = menuBtn.querySelectorAll('span');
-            if (menuOpen) {
-                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
-            } else {
-                spans.forEach(s => { s.style.transform = 'none'; s.style.opacity = '1'; });
+        // Калькулятор цены
+        function calcTotal(){
+            const type=+document.getElementById('calcType').value||1;
+            const material=+document.getElementById('calcMaterial').value||1;
+            const height=+document.getElementById('calcHeight').value||0;
+            const steps=+document.getElementById('calcSteps').value||0;
+            const railing=+document.getElementById('calcRailing').value||0;
+            const basePerStep=8500;
+            const heightCoef=1+(Math.max(0,height-3))*0.06;
+            const railingMeters=steps*0.9;
+            const total=Math.round(steps*basePerStep*type*material*heightCoef + railing*railingMeters);
+            document.getElementById('calcTotal').textContent=total.toLocaleString('ru-RU');
+        }
+        document.getElementById('calcType').addEventListener('input',calcTotal);
+        document.getElementById('calcMaterial').addEventListener('input',calcTotal);
+        document.getElementById('calcHeight').addEventListener('input',calcTotal);
+        document.getElementById('calcSteps').addEventListener('input',calcTotal);
+        document.getElementById('calcRailing').addEventListener('input',calcTotal);
+        calcTotal();
+
+        // Выезжающее меню
+        const menuBtn=document.getElementById('menuBtn');
+        const navLinks=document.getElementById('navLinks');
+        const navBackdrop=document.getElementById('navBackdrop');
+        let menuOpen=false;
+        function setMenu(open){
+            menuOpen=open;
+            navLinks.classList.toggle('open',open);
+            navBackdrop.classList.toggle('open',open);
+            menuBtn.setAttribute('aria-expanded',open?'true':'false');
+            document.body.style.overflow=open?'hidden':'';
+            const s=menuBtn.querySelectorAll('span');
+            if(open){
+                s[0].style.transform='translateY(7px) rotate(45deg)';
+                s[1].style.opacity='0';
+                s[2].style.transform='translateY(-7px) rotate(-45deg)';
+            }else{
+                s.forEach(x=>{x.style.transform='none';x.style.opacity='1';});
             }
+        }
+        menuBtn.addEventListener('click',()=>setMenu(!menuOpen));
+        navBackdrop.addEventListener('click',()=>setMenu(false));
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false);});
+        navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+        // Модалка
+        function openModal(){document.getElementById('modal').classList.add('open')}
+        function closeModal(){const m=document.getElementById('modal');m.classList.remove('open');document.getElementById('modalForm').style.display='block';document.getElementById('modalSuccess').style.display='none'}
+        document.getElementById('modalForm').addEventListener('submit',(e)=>{
+            e.preventDefault();document.getElementById('modalForm').style.display='none';document.getElementById('modalSuccess').style.display='block';setTimeout(closeModal,3000);
         });
-        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            menuOpen = false;
-            const spans = menuBtn.querySelectorAll('span');
-            spans.forEach(s => { s.style.transform = 'none'; s.style.opacity = '1'; });
-        }));
 
-        // Modal
-        function openModal() {
-            document.getElementById('modal').classList.add('open');
-        }
-        function closeModal() {
-            const m = document.getElementById('modal');
-            m.classList.remove('open');
-            document.getElementById('modalForm').style.display = 'block';
-            document.getElementById('modalSuccess').style.display = 'none';
-        }
-        document.getElementById('modalForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            document.getElementById('modalForm').style.display = 'none';
-            document.getElementById('modalSuccess').style.display = 'block';
-            setTimeout(closeModal, 3000);
+        // Основная форма
+        document.getElementById('orderForm').addEventListener('submit',async(e)=>{
+            e.preventDefault();const form=e.target;const btn=form.querySelector('button[type="submit"]');const orig=btn.textContent;
+            try{
+                btn.textContent='Отправка...';btn.disabled=true;
+                await new Promise(r=>setTimeout(r,900));
+                form.reset();btn.textContent='Заявка отправлена ✓';btn.style.background='linear-gradient(135deg,#22c55e,#16a34a)';
+                alert('Заявка принята! Мастер свяжется с вами для согласования замеров.');
+            }catch(err){alert('Ошибка отправки. Перезвоните: +7 993 421-29-97');}
+            finally{setTimeout(()=>{btn.textContent=orig;btn.style.background='var(--grad)';btn.disabled=false;},2500);}
         });
 
-        // Main form
-        document.getElementById('orderForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const btn = form.querySelector('button[type="submit"]');
-        const orig = btn.textContent;
-        
-        try {
-            btn.textContent = 'Отправка...';
-            btn.disabled = true;
-            
-            const response = await fetch(form.action, {
-                method: form.method,
-                body: new FormData(form),
-                headers: { 'Accept': 'application/json' }
-            });
-            
-            if (response.ok) {
-                form.reset();
-                btn.textContent = 'Заявка отправлена ✓';
-                btn.style.background = 'var(--success)';
-                alert('Заявка отправлена на почту info@ferrum.ru! Мастер свяжется с вами.');
-            } else {
-                throw new Error('Ошибка сервера');
-            }
-        } catch (err) {
-            alert('Ошибка отправки. Перезвоните нам: +7 993 421-29-97');
-        } finally {
-            setTimeout(() => {
-                btn.textContent = orig;
-                btn.style.background = 'var(--accent)';
-                btn.disabled = false;
-            }, 3000);
-        }
-    });
+        // Скролл-раскрытие
+        const observer=new IntersectionObserver((entries)=>{
+            entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});
+        },{threshold:0.1});
+        document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-        // Scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Smooth header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 20) {
-                header.style.boxShadow = 'var(--shadow)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
+        // Эффект шапки при скролле
+        window.addEventListener('scroll',()=>{
+            const h=document.querySelector('header');h.style.boxShadow=window.scrollY>20?'0 30px 70px -14px rgba(0,0,0,0.6)':'none';
         });
     </script>
 </body>
