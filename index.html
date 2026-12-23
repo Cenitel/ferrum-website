@@ -102,6 +102,20 @@
         .card h1 .dot{font-style:italic;color:var(--text)}
         .card p{color:var(--muted);font-size:0.96rem;line-height:1.65;max-width:460px;margin:0}
         .card p b{color:var(--text)}
+        .card-more-wrap{align-self:flex-start;max-width:460px}
+        .card-toggle{
+            display:inline-flex;align-items:center;gap:10px;
+            color:var(--accent);font-weight:600;font-size:0.92rem;letter-spacing:0.02em;
+            padding:9px 16px;border-radius:12px;
+            border:1px solid rgba(255,107,0,0.35);background:rgba(255,107,0,0.08);
+            transition:background .25s,border-color .25s;
+        }
+        .card-toggle:hover{background:rgba(255,107,0,0.16);border-color:var(--accent)}
+        .card-toggle .arrow{display:inline-block;transition:transform .3s ease}
+        .card-toggle.open .arrow{transform:rotate(180deg)}
+        .card-more{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease}
+        .card-more.open{max-height:420px;opacity:1}
+        .card-more p{padding-top:14px}
         .chips{display:flex;flex-wrap:wrap;gap:10px}
         .chip{
             padding:8px 16px;border-radius:12px;border:1px solid var(--glass-border);
@@ -292,7 +306,15 @@
                 <div class="card reveal reveal-delay">
                     <div class="tag dot">Наша специализация</div>
                     <h1>ЛЕСТНИЦА<span class="dot">.</span></h1>
-                    <p>Межэтажные лестницы для дома. Изготавливаем на <b>металлокаркасе</b> — сталь, нержавеющая сталь, стекло, ДПК и хром. Лазерная резка и <b>инженерная точность</b>: столярные работы, дерево благородных пород, встроенные в лестницу антресоли. Любая сложность: маршевая, винтовая, на косоурах. Работаем под ключ — от только каркаса до полной отделки.</p>
+                    <div class="card-more-wrap">
+                        <button type="button" class="card-toggle" id="heroToggle" aria-expanded="false" aria-controls="heroMore">
+                            <span>Что мы делаем</span>
+                            <span class="arrow">▾</span>
+                        </button>
+                        <div class="card-more" id="heroMore">
+                            <p>Межэтажные лестницы для дома. Изготавливаем на <b>металлокаркасе</b> — сталь, нержавеющая сталь, стекло, ДПК и хром. Лазерная резка и <b>инженерная точность</b>: столярные работы, дерево благородных пород, встроенные в лестницу антресоли. Любая сложность: маршевая, винтовая, на косоурах. Работаем под ключ — от только каркаса до полной отделки.</p>
+                        </div>
+                    </div>
                     <div class="chips">
                         <span class="chip accent">Черный металл</span>
                         <span class="chip">Нержавеющая сталь</span>
@@ -683,6 +705,15 @@
             }finally{
                 setTimeout(()=>{btn.textContent=orig;btn.style.background='var(--grad)';btn.disabled=false;},2500);
             }
+        });
+
+        // Раскрывающийся текст в карточке «Лестница»
+        const heroToggle=document.getElementById('heroToggle');
+        const heroMore=document.getElementById('heroMore');
+        heroToggle.addEventListener('click',()=>{
+            const open=heroMore.classList.toggle('open');
+            heroToggle.classList.toggle('open',open);
+            heroToggle.setAttribute('aria-expanded',open?'true':'false');
         });
 
         // Скролл-раскрытие
