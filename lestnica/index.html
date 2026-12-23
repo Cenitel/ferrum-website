@@ -376,7 +376,15 @@
                 <div class="card purple reveal reveal-delay">
                     <div class="tag purple dot">Уличные лестницы</div>
                     <h1>УЛИЧНАЯ ЛЕСТНИЦА<br>И ТЕРРАСА<span class="dot">.</span></h1>
-                    <p>Уличные лестницы, террасы, беседки и летние кухни — всё под ключ. Металлические и алюминиевые лестницы (в обязательном ассортименте). Материалы для улицы: <b>хром, стекло, ДПК, дерево</b>. Защита от коррозии и цветное порошковое покрытие.</p>
+                    <div class="card-more-wrap">
+                        <button type="button" class="card-toggle" id="streetToggle" aria-expanded="false" aria-controls="streetMore">
+                            <span>Что мы делаем</span>
+                            <span class="arrow">▾</span>
+                        </button>
+                        <div class="card-more" id="streetMore">
+                            <p>Уличные лестницы, террасы, беседки и летние кухни — всё под ключ. Металлические и алюминиевые лестницы (в обязательном ассортименте). Материалы для улицы: <b>хром, стекло, ДПК, дерево</b>. Защита от коррозии и цветное порошковое покрытие.</p>
+                        </div>
+                    </div>
                     <div class="chips">
                         <span class="chip accent">Черный металл</span>
                         <span class="chip">Порошковая краска</span>
@@ -421,7 +429,15 @@
                 <div class="card reveal reveal-delay">
                     <div class="tag dot">Ограждения</div>
                     <h1>ОГРАЖДЕНИЕ<span class="dot">.</span></h1>
-                    <p>Сделано из <b>ДПК, хромированной нержавеющей стали и закаленного стекла</b> — современное оформление лестниц и балконов.</p>
+                    <div class="card-more-wrap">
+                        <button type="button" class="card-toggle" id="railToggle" aria-expanded="false" aria-controls="railMore">
+                            <span>Что мы делаем</span>
+                            <span class="arrow">▾</span>
+                        </button>
+                        <div class="card-more" id="railMore">
+                            <p>Сделано из <b>ДПК, хромированной нержавеющей стали и закаленного стекла</b> — современное оформление лестниц и балконов.</p>
+                        </div>
+                    </div>
                     <div class="chips">
                         <span class="chip purple">ДПК композит</span>
                         <span class="chip accent">Хром / нержавеющая сталь</span>
@@ -471,7 +487,15 @@
                 <div class="card accent reveal reveal-delay">
                     <div class="tag dot">Дизайнерская мебель</div>
                     <h1>ДИЗАЙНЕРСКАЯ МЕБЕЛЬ<span class="dot">.</span></h1>
-                    <p>Не просто мебель — дизайнерская мебель под заказ. Авторские решения из металла, дерева и стекла под ваш интерьер: шкафы, антресоли, кровати-чердаки и столы.</p>
+                    <div class="card-more-wrap">
+                        <button type="button" class="card-toggle" id="mebelToggle" aria-expanded="false" aria-controls="mebelMore">
+                            <span>Что мы делаем</span>
+                            <span class="arrow">▾</span>
+                        </button>
+                        <div class="card-more" id="mebelMore">
+                            <p>Не просто мебель — дизайнерская мебель под заказ. Авторские решения из металла, дерева и стекла под ваш интерьер: шкафы, антресоли, кровати-чердаки и столы.</p>
+                        </div>
+                    </div>
                     <div class="chips">
                         <span class="chip accent">Черный металл</span>
                         <span class="chip">Деревянная столешница</span>
@@ -707,13 +731,15 @@
             }
         });
 
-        // Раскрывающийся текст в карточке «Лестница»
-        const heroToggle=document.getElementById('heroToggle');
-        const heroMore=document.getElementById('heroMore');
-        heroToggle.addEventListener('click',()=>{
-            const open=heroMore.classList.toggle('open');
-            heroToggle.classList.toggle('open',open);
-            heroToggle.setAttribute('aria-expanded',open?'true':'false');
+        // Раскрывающиеся тексты в карточках
+        document.querySelectorAll('.card-toggle').forEach(btn=>{
+            const target=document.getElementById(btn.getAttribute('aria-controls'));
+            if(!target) return;
+            btn.addEventListener('click',()=>{
+                const open=target.classList.toggle('open');
+                btn.classList.toggle('open',open);
+                btn.setAttribute('aria-expanded',open?'true':'false');
+            });
         });
 
         // Скролл-раскрытие
